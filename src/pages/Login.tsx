@@ -7,7 +7,6 @@ import {
     EyeOff,
     Lock,
     MapPin,
-    ShieldCheck,
     Users,
     User as UserIcon,
 } from 'lucide-react';
@@ -18,20 +17,24 @@ import { useAuth, useData } from '../lib/store';
 
 export function Login() {
     const { isAuthed, login } = useAuth();
-    const { user, teachers, students, classes } = useData();
+    const { teachers, students, classes } = useData();
     const navigate = useNavigate();
 
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
     const [show, setShow] = useState(false);
-    const [remember, setRemember] = useState(true);
     const [error, setError] = useState<string | null>(null);
+    const [loading, setLoading] = useState(false);
 
     if (isAuthed) return <Navigate to="/admin/ringkasan" replace />;
 
-    function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    async function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
-        if (login(username, password)) {
+        setError(null);
+        setLoading(true);
+        const ok = await login(username, password);
+        setLoading(false);
+        if (ok) {
             navigate('/admin/ringkasan', { replace: true });
         } else {
             setError('Username atau password tidak sesuai. Coba lagi.');
@@ -101,7 +104,7 @@ export function Login() {
             <main className="flex flex-col px-6 py-8 sm:px-10">
                 <div className="flex items-center justify-between lg:hidden">
                     <Link to="/" className="flex items-center gap-2.5">
-                        <LogoMark className="h-9 w-9" iconClassName="h-4 w-4" />
+                        <LogoMark className="h-9 w-9" />
                         <Wordmark compact />
                     </Link>
                     <Link to="/" className="text-xs font-semibold text-ink/45 hover:text-ink">
@@ -184,47 +187,24 @@ export function Login() {
                                 </div>
                             </div>
 
-                            <label className="flex items-center gap-2.5 text-sm text-ink/60">
-                                <input
-                                    type="checkbox"
-                                    checked={remember}
-                                    onChange={(event) => setRemember(event.target.checked)}
-                                    className="h-4 w-4 rounded-[1px] border-ink/20 accent-brand-800"
-                                />
-                                Ingat saya di perangkat ini
-                            </label>
-
-                            <button type="submit" className="btn-primary w-full gap-2.5 py-3.5">
-                                Masuk ke dashboard
-                                <ArrowRight className="h-4 w-4" />
+                            <button
+                                type="submit"
+                                disabled={loading}
+                                className="btn-primary w-full gap-2.5 py-3.5 disabled:opacity-60"
+                            >
+                                {loading ? (
+                                    <>
+                                        <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+                                        Memeriksa...
+                                    </>
+                                ) : (
+                                    <>
+                                        Masuk ke dashboard
+                                        <ArrowRight className="h-4 w-4" />
+                                    </>
+                                )}
                             </button>
                         </form>
-
-                        <div className="mt-7 border border-ink/10 bg-white p-4">
-                            <div className="flex items-start gap-2.5">
-                                <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center border border-ink/10 bg-cream text-brand-700">
-                                    <ShieldCheck className="h-3.5 w-3.5" />
-                                </span>
-                                <div className="min-w-0">
-                                    <p className="text-[11px] font-semibold text-ink">Akun demo</p>
-                                    <p className="mt-0.5 text-[11px] leading-relaxed text-ink/55">
-                                        {user.username} / {user.password}
-                                    </p>
-                                    <button
-                                        type="button"
-                                        onClick={() => {
-                                            setUsername(user.username);
-                                            setPassword(user.password);
-                                            setError(null);
-                                        }}
-                                        className="mt-2 inline-flex items-center gap-1 border-b border-ink/20 pb-0.5 text-[11px] font-semibold text-brand-700 transition hover:border-brand-700 hover:text-brand-900"
-                                    >
-                                        Isi otomatis
-                                        <ArrowRight className="h-3 w-3" />
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
 
                         <p className="mt-8 flex items-center justify-center gap-2 text-center text-[11px] text-ink/35">
                             <Users className="h-3.5 w-3.5" />

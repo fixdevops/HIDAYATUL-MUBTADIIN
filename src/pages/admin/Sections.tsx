@@ -37,7 +37,7 @@ export function ProfilAdmin() {
                 {[
                     { label: 'Pengajar', value: teachers.length, icon: Users, target: 'pengajar', tone: 'bg-brand-50 text-brand-700' },
                     { label: 'Kelas', value: classes.length, icon: BookOpen, target: 'kelas', tone: 'bg-gold-50 text-gold-600' },
-                    { label: 'Santri', value: students.length, icon: GraduationCap, target: null, tone: 'bg-ink/5 text-ink/55' },
+                    { label: 'Santri', value: students.length, icon: GraduationCap, target: null, tone: 'bg-ink/5 text-ink/70' },
                 ].map((stat) => {
                     const inner = (
                         <>
@@ -46,7 +46,7 @@ export function ProfilAdmin() {
                             </span>
                             <div>
                                 <p className="font-display text-2xl leading-none text-ink">{stat.value}</p>
-                                <p className="mt-1 text-[11px] text-ink/45">{stat.label}</p>
+                                <p className="mt-1 text-[11px] text-ink/60">{stat.label}</p>
                             </div>
                         </>
                     );
@@ -76,7 +76,7 @@ export function ProfilAdmin() {
                 <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
                     <div>
                         <h2 className="font-display text-2xl leading-tight text-ink">Pengajar</h2>
-                        <p className="mt-1 text-xs text-ink/40">Nama dan jabatan yang tampil di halaman profil.</p>
+                        <p className="mt-1 text-xs text-ink/55">Nama dan jabatan yang tampil di halaman profil.</p>
                     </div>
                     <Link to="/admin/teachers/create?back=profil" className="btn-primary px-5 py-2.5 text-xs">
                         <Plus className="h-3.5 w-3.5" />
@@ -96,7 +96,7 @@ export function ProfilAdmin() {
                 <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
                     <div>
                         <h2 className="font-display text-2xl leading-tight text-ink">Kelas</h2>
-                        <p className="mt-1 text-xs text-ink/40">Kelas yang tersedia untuk pengelompokan santri.</p>
+                        <p className="mt-1 text-xs text-ink/55">Kelas yang tersedia untuk pengelompokan santri.</p>
                     </div>
                     <Link to="/admin/classes/create?back=profil" className="btn-soft px-5 py-2.5 text-xs">
                         <Plus className="h-3.5 w-3.5" />
@@ -137,7 +137,7 @@ export function DataAdmin() {
                 return name ? (
                     <span className="chip">{name}</span>
                 ) : (
-                    <span className="text-xs italic text-ink/25">belum ada kelas</span>
+                    <span className="text-xs italic text-ink/50">belum ada kelas</span>
                 );
             },
         },
@@ -187,7 +187,7 @@ export function DataAdmin() {
                 <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
                     <div>
                         <h2 className="font-display text-2xl leading-tight text-ink">Pengajar</h2>
-                        <p className="mt-1 text-xs text-ink/40">Termasuk tempat lahir dan alamat.</p>
+                        <p className="mt-1 text-xs text-ink/55">Termasuk tempat lahir dan alamat.</p>
                     </div>
                     <Link to="/admin/teachers/create?back=data" className="btn-soft px-5 py-2.5 text-xs">
                         <Plus className="h-3.5 w-3.5" />
@@ -208,7 +208,7 @@ export function DataAdmin() {
                 <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
                     <div>
                         <h2 className="font-display text-2xl leading-tight text-ink">Santri</h2>
-                        <p className="mt-1 text-xs text-ink/40">Daftar santri dan kelasnya masing-masing.</p>
+                        <p className="mt-1 text-xs text-ink/55">Daftar santri dan kelasnya masing-masing.</p>
                     </div>
                     <Link to="/admin/students/create?back=data" className="btn-soft px-5 py-2.5 text-xs">
                         <Plus className="h-3.5 w-3.5" />

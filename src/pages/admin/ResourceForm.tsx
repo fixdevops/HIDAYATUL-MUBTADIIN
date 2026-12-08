@@ -52,7 +52,7 @@ export function ResourceForm() {
         return (
             <div className="admin-card mx-auto max-w-md p-8 text-center">
                 <p className="font-display text-xl text-ink">Halaman tidak ditemukan</p>
-                <p className="mt-2 text-sm text-ink/45">Jenis data tidak dikenali.</p>
+                <p className="mt-2 text-sm text-ink/60">Jenis data tidak dikenali.</p>
                 <Link to="/admin/ringkasan" className="btn-primary mt-6 px-5 py-2.5 text-xs">
                     <ArrowLeft className="h-3.5 w-3.5" />
                     Kembali ke ringkasan
@@ -65,7 +65,7 @@ export function ResourceForm() {
         return (
             <div className="admin-card mx-auto max-w-md p-8 text-center">
                 <p className="font-display text-xl text-ink">Data tidak ditemukan</p>
-                <p className="mt-2 text-sm text-ink/45">
+                <p className="mt-2 text-sm text-ink/60">
                     Data mungkin sudah dihapus. Silakan kembali dan pilih data lain.
                 </p>
                 <Link to={`/admin/${back}`} className="btn-primary mt-6 px-5 py-2.5 text-xs">
@@ -134,7 +134,7 @@ export function ResourceForm() {
                         <p className="text-sm font-semibold text-ink">
                             {isEdit ? `Data ${def.singular}` : `${singularLabel} baru`}
                         </p>
-                        <p className="mt-0.5 text-xs text-ink/40">
+                        <p className="mt-0.5 text-xs text-ink/60">
                             {isEdit ? `ID #${item?.id ?? id}` : `Akan ditambahkan ke bagian ${def.label.toLowerCase()}.`}
                         </p>
                     </div>

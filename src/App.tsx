@@ -2,7 +2,7 @@ import { Suspense, lazy, type ReactNode } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { PublicLayout } from './components/PublicLayout';
 import { ToastProvider } from './components/Toast';
-import { AuthProvider, DataProvider, useAuth } from './lib/store';
+import { AuthProvider, DataProvider, useAuth, useData } from './lib/store';
 import { Home } from './pages/Home';
 
 const Info = lazy(() => import('./pages/Info').then((module) => ({ default: module.Info })));
@@ -36,6 +36,60 @@ function RouteFallback() {
     );
 }
 
+function DataFallback() {
+    return (
+        <div className="grid min-h-screen place-items-center">
+            <div className="flex flex-col items-center gap-4">
+                <span className="h-10 w-10 animate-spin rounded-full border-2 border-brand-200 border-t-brand-700" />
+                <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-ink/35">Memuat data</p>
+            </div>
+        </div>
+    );
+}
+
+function AppRoutes() {
+    const { loading } = useData();
+    if (loading) return <DataFallback />;
+    return (
+        <AuthProvider>
+            <ToastProvider>
+                <Suspense fallback={<RouteFallback />}>
+                    <Routes>
+                        <Route element={<PublicLayout />}>
+                            <Route path="/" element={<Home />} />
+                            <Route path="/informasi" element={<Info />} />
+                            <Route path="/profil" element={<Profile />} />
+                        </Route>
+
+                        <Route path="/login" element={<Login />} />
+
+                        <Route
+                            path="/admin"
+                            element={
+                                <RequireAuth>
+                                    <AdminLayout />
+                                </RequireAuth>
+                            }
+                        >
+                            <Route index element={<Navigate to="/admin/ringkasan" replace />} />
+                            <Route path="ringkasan" element={<Dashboard />} />
+                            <Route path="beranda" element={<AdminHome />} />
+                            <Route path="informasi" element={<InfoAdmin />} />
+                            <Route path="profil" element={<ProfilAdmin />} />
+                            <Route path="data" element={<DataAdmin />} />
+                            <Route path="akun" element={<AdminAccount />} />
+                            <Route path=":res/create" element={<ResourceForm />} />
+                            <Route path=":res/:id/edit" element={<ResourceForm />} />
+                        </Route>
+
+                        <Route path="*" element={<NotFound />} />
+                    </Routes>
+                </Suspense>
+            </ToastProvider>
+        </AuthProvider>
+    );
+}
+
 function RequireAuth({ children }: { children: ReactNode }) {
     const { isAuthed } = useAuth();
     return isAuthed ? children : <Navigate to="/login" replace />;
@@ -44,42 +98,7 @@ function RequireAuth({ children }: { children: ReactNode }) {
 export default function App() {
     return (
         <DataProvider>
-            <AuthProvider>
-                <ToastProvider>
-                    <Suspense fallback={<RouteFallback />}>
-                        <Routes>
-                            <Route element={<PublicLayout />}>
-                                <Route path="/" element={<Home />} />
-                                <Route path="/informasi" element={<Info />} />
-                                <Route path="/profil" element={<Profile />} />
-                            </Route>
-
-                            <Route path="/login" element={<Login />} />
-
-                            <Route
-                                path="/admin"
-                                element={
-                                    <RequireAuth>
-                                        <AdminLayout />
-                                    </RequireAuth>
-                                }
-                            >
-                                <Route index element={<Navigate to="/admin/ringkasan" replace />} />
-                                <Route path="ringkasan" element={<Dashboard />} />
-                                <Route path="beranda" element={<AdminHome />} />
-                                <Route path="informasi" element={<InfoAdmin />} />
-                                <Route path="profil" element={<ProfilAdmin />} />
-                                <Route path="data" element={<DataAdmin />} />
-                                <Route path="akun" element={<AdminAccount />} />
-                                <Route path=":res/create" element={<ResourceForm />} />
-                                <Route path=":res/:id/edit" element={<ResourceForm />} />
-                            </Route>
-
-                            <Route path="*" element={<NotFound />} />
-                        </Routes>
-                    </Suspense>
-                </ToastProvider>
-            </AuthProvider>
+            <AppRoutes />
         </DataProvider>
     );
 }

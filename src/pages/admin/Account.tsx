@@ -61,7 +61,7 @@ export function AdminAccount() {
                             Administrator
                         </span>
 
-                        <div className="mt-8 flex items-start gap-2.5 border-t border-white/10 pt-5 text-xs leading-relaxed text-brand-200/65">
+                        <div className="mt-8 flex items-start gap-2.5 border-t border-white/10 pt-5 text-xs leading-relaxed text-brand-200/85">
                             <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-gold-300" />
                             Password tersimpan terenkripsi dan tidak dapat ditampilkan. Isi form di samping untuk
                             menggantinya.
@@ -76,7 +76,7 @@ export function AdminAccount() {
                         </span>
                         <div>
                             <p className="text-sm font-semibold text-ink">Perbarui akun</p>
-                            <p className="mt-0.5 text-xs text-ink/40">Kosongkan kolom yang tidak ingin diubah.</p>
+                            <p className="mt-0.5 text-xs text-ink/60">Kosongkan kolom yang tidak ingin diubah.</p>
                         </div>
                     </div>
 
@@ -133,8 +133,7 @@ export function AdminAccount() {
                             <Save className="h-3.5 w-3.5" />
                             Simpan akun
                         </button>
-                        <p className="hint hidden sm:block">Perubahan berlaku untuk login berikutnya.</p>
-                    </div>
+                        <p className="hint hidden sm:block">Perubahan berlaku untuk login berikutnya.</p>                    </div>
                 </form>
             </div>
         </div>

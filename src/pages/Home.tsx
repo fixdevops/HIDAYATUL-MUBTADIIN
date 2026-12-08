@@ -383,7 +383,7 @@ export function Home() {
                             rel={external ? 'noopener noreferrer' : undefined}
                             className="btn-primary gap-2.5 px-6"
                         >
-                            Daftar online
+                            Daftar sekarang
                             <ArrowRight className="h-4 w-4" />
                         </a>
                         {wa && (
@@ -394,7 +394,7 @@ export function Home() {
                                 className="btn-soft gap-2.5 px-6"
                             >
                                 <WhatsAppIcon className="h-4 w-4" />
-                                Hubungi WhatsApp
+                                Hubungi kami
                             </a>
                         )}
                     </div>

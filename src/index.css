@@ -151,11 +151,11 @@
     }
 
     .label {
-        @apply block text-[12px] font-semibold uppercase tracking-[0.08em] text-ink/70;
+        @apply block text-[12px] font-semibold uppercase tracking-[0.08em] text-ink/85;
     }
 
     .hint {
-        @apply text-xs leading-relaxed text-ink/45;
+        @apply text-xs leading-relaxed text-ink/60;
     }
 
     .card {
@@ -175,7 +175,7 @@
     }
 
     .table-th {
-        @apply px-5 py-3.5 text-left text-[9.5px] font-semibold uppercase tracking-[0.14em] text-ink/40;
+        @apply px-5 py-3.5 text-left text-[9.5px] font-semibold uppercase tracking-[0.14em] text-ink/60;
     }
 
     .link-arrow {

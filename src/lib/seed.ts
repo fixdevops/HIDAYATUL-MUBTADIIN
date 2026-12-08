@@ -1,59 +1,122 @@
 import type { StoreData, Student } from './types';
 
-const studentNames = [
-    'Ahmad Fauzan Hakim',
-    'Muhammad Rizki Pratama',
-    'Aisyah Nur Fadilah',
-    'Fatimah Azzahra',
-    'Bilal Abdul Ghani',
-    'Naufal Zaki',
-    'Salma Kamila',
-    'Yusuf Maulana',
-    'Zahra Aulia',
-    'Raka Aditya',
-    'Nadia Rahmawati',
-    'Fikri Ramadhan',
-    'Anisa Putri',
-    'Hasan Basri',
-    'Husna Fitria',
-    'Ilham Saputra',
-    'Keysha Anindya',
-    'Lukman Hakim',
-    'Mutiara Salsabila',
-    'Nabil Arkan',
-    'Qanita Zhafira',
-    'Rafif Hidayat',
-    'Salwa Nabila',
-    'Syifa Aulia',
-    'Umar Faruq',
-    'Wafa Kamila',
-    'Zaid Alfarizi',
-    'Zulfa Amani',
-    'Alifia Rahma',
-    'Arsyila Putri',
-    'Daniyal Akbar',
-    'Elsa Nur Aini',
+const firstNames = [
+    'Ahmad',
+    'Muhammad',
+    'Aisyah',
+    'Fatimah',
+    'Bilal',
+    'Naufal',
+    'Salma',
+    'Yusuf',
+    'Zahra',
+    'Raka',
+    'Nadia',
+    'Fikri',
+    'Anisa',
+    'Hasan',
+    'Husna',
+    'Ilham',
+    'Keysha',
+    'Lukman',
+    'Mutiara',
+    'Nabil',
+    'Qanita',
+    'Rafif',
+    'Salwa',
+    'Syifa',
+    'Umar',
+    'Wafa',
+    'Zaid',
+    'Zulfa',
+    'Alifia',
+    'Arsyila',
+    'Daniyal',
+    'Elsa',
+    'Hafiz',
+    'Ibrahim',
+    'Khalisa',
+    'Maulida',
+    'Naila',
+    'Raihan',
+    'Salsa',
+    'Tegar',
 ];
 
-const classSizes = [6, 6, 5, 5, 5, 5];
+const secondNames = [
+    'Fauzan',
+    'Rizki',
+    'Nur Fadilah',
+    'Azzahra',
+    'Abdul Ghani',
+    'Zaki',
+    'Kamila',
+    'Maulana',
+    'Aulia',
+    'Aditya',
+    'Rahmawati',
+    'Ramadhan',
+    'Putri',
+    'Basri',
+    'Fitria',
+    'Saputra',
+    'Anindya',
+    'Hakim',
+    'Salsabila',
+    'Arkan',
+    'Zhafira',
+    'Hidayat',
+    'Nabila',
+    'Faruq',
+    'Alfarizi',
+    'Amani',
+    'Rahma',
+    'Akbar',
+    'Aini',
+    'Pratama',
+    'Khoirunnisa',
+    'Firdaus',
+    'Ramadhani',
+    'Safitri',
+    'Nugroho',
+    'Wibowo',
+    'Fadhil',
+    'Hamidah',
+    "Ma'ruf",
+    'Sholihah',
+];
+
+// Distribusi santri per kelas mengikuti mockup proposal (total 110).
+const classSizes = [31, 14, 16, 16, 22, 11];
 
 function buildStudents(): Student[] {
     const rows: Student[] = [];
-    let index = 0;
+    const usedNames = new Set<string>();
+    const cities = ['Bojonegoro', 'Tuban', 'Bojonegoro', 'Lamongan'];
+    const months = ['Januari', 'Maret', 'Mei', 'Juli', 'September', 'November'];
+    const villages = ['Tlogohaji', 'Sumberrejo', 'Tlogohaji', 'Sendangrejo'];
 
     classSizes.forEach((size, classIndex) => {
         for (let i = 0; i < size; i += 1) {
-            const name = studentNames[index] ?? `Santri ${index + 1}`;
+            const index = rows.length;
+            let nama = '';
+            let attempt = 0;
+
+            do {
+                const first = firstNames[(index + attempt) % firstNames.length];
+                const second = secondNames[(index * 3 + attempt * 7) % secondNames.length];
+                nama = `${first} ${second}`;
+                attempt += 1;
+            } while (usedNames.has(nama) && attempt < 200);
+
+            usedNames.add(nama);
             rows.push({
                 id: index + 1,
-                nama: name,
-                ttl: `${['Bojonegoro', 'Tuban', 'Bojonegoro', 'Lamongan'][index % 4]}, ${
-                    (index % 28) + 1
-                } ${['Januari', 'Maret', 'Mei', 'Juli', 'September', 'November'][index % 6]} ${2013 + (index % 5)}`,
-                alamat: `${['Tlogohaji', 'Sumberrejo', 'Tlogohaji', 'Sendangrejo'][index % 4]}, Sumberrejo`,
+                nama,
+                ttl: `${cities[index % 4]}, ${(index % 28) + 1} ${months[index % 6]} ${2013 + (index % 5)}`,
+                alamat: `${villages[index % 4]}, Sumberrejo`,
                 class_id: classIndex + 1,
             });
-            index += 1;
         }
     });
 

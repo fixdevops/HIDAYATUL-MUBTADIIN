@@ -64,7 +64,7 @@ export function InfoAdmin() {
                 <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
                     <div>
                         <h2 className="font-display text-2xl leading-tight text-ink">Dokumentasi kegiatan</h2>
-                        <p className="mt-1 text-xs text-ink/40">Foto dan momen yang tampil di halaman informasi.</p>
+                        <p className="mt-1 text-xs text-ink/55">Foto dan momen yang tampil di halaman informasi.</p>
                     </div>
                     <span className="chip">{activities.length} kegiatan</span>
                 </div>
@@ -85,7 +85,7 @@ export function InfoAdmin() {
                     </span>
                     <div>
                         <p className="text-sm font-semibold text-ink">Pendaftaran &amp; kontak</p>
-                        <p className="mt-0.5 text-xs text-ink/40">
+                        <p className="mt-0.5 text-xs text-ink/55">
                             Tampil di halaman informasi, footer, dan tombol WhatsApp.
                         </p>
                     </div>
@@ -93,7 +93,7 @@ export function InfoAdmin() {
 
                 <div className="grid gap-5 px-6 py-6 sm:grid-cols-2 sm:px-7">
                     <div className="sm:col-span-2">
-                        <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-ink/35">Pendaftaran</p>
+                        <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-ink/55">Pendaftaran</p>
                         <div className="mt-4 h-px bg-ink/5" />
                     </div>
 
@@ -120,7 +120,7 @@ export function InfoAdmin() {
                     <div className="mt-2 sm:col-span-2">
                         <div className="flex items-center gap-2">
                             <MapPin className="h-3.5 w-3.5 text-gold-600" />
-                            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-ink/35">
+                            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-ink/55">
                                 Sosial &amp; lokasi
                             </p>
                         </div>
@@ -129,14 +129,14 @@ export function InfoAdmin() {
 
                     <div>
                         <label className="label inline-flex items-center gap-1.5" htmlFor="instagram">
-                            <InstagramIcon className="h-3.5 w-3.5 text-ink/40" />
+                            <InstagramIcon className="h-3.5 w-3.5 text-ink/60" />
                             Instagram
                         </label>
                         <input id="instagram" {...bind('instagram')} placeholder="@tpq.hidayatulmubtadiin" className="field" />
                     </div>
                     <div>
                         <label className="label inline-flex items-center gap-1.5" htmlFor="facebook">
-                            <FacebookIcon className="h-3.5 w-3.5 text-ink/40" />
+                            <FacebookIcon className="h-3.5 w-3.5 text-ink/60" />
                             Facebook
                         </label>
                         <input id="facebook" {...bind('facebook')} placeholder="Nama halaman Facebook" className="field" />
@@ -169,7 +169,7 @@ export function InfoAdmin() {
                 </div>
             </form>
 
-            <div className="flex items-center gap-2 text-xs text-ink/40">
+            <div className="flex items-center gap-2 text-xs text-ink/60">
                 <MessageCircle className="h-3.5 w-3.5" />
                 Nomor WhatsApp juga otomatis muncul sebagai tombol mengambang di situs.
                 <Link to="/informasi" target="_blank" className="inline-flex items-center gap-1 font-semibold text-brand-700">

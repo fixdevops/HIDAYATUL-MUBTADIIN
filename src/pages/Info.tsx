@@ -103,7 +103,7 @@ export function Info() {
                             <span className="eyebrow">Penerimaan santri baru</span>
                             <h2 className="section-title mt-5">Pilih cara yang paling nyaman.</h2>
                             <p className="mt-4 text-[15px] leading-relaxed text-ink-soft">
-                                Daftar online kapan saja, atau tanyakan dulu lewat WhatsApp. Kami akan membantu
+                                Daftar sekarang kapan saja, atau tanyakan dulu lewat WhatsApp. Kami akan membantu
                                 prosesnya.
                             </p>
                         </div>
@@ -132,7 +132,7 @@ export function Info() {
                                             <path d="M14 2v6h6M9 13h6M9 17h6" />
                                         </svg>
                                     </span>
-                                    <h3 className="mt-7 text-xl font-semibold tracking-[-0.015em]">Daftar online</h3>
+                                    <h3 className="mt-7 text-xl font-semibold tracking-[-0.015em]">Daftar sekarang</h3>
                                     <p className="mt-2 flex-1 text-sm leading-relaxed text-cream/55">
                                         Isi formulir pendaftaran secara online kapan saja, tanpa perlu datang.
                                     </p>
@@ -156,7 +156,7 @@ export function Info() {
                                         <WhatsAppIcon className="h-4 w-4" />
                                     </span>
                                     <h3 className="mt-7 text-xl font-semibold tracking-[-0.015em] text-ink">
-                                        Tanya lewat WhatsApp
+                                        Hubungi kami
                                     </h3>
                                     <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-soft">
                                         Ingin bertanya dulu sebelum mendaftar? Hubungi kami di {settings.whatsapp}.

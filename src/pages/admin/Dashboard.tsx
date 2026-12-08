@@ -46,7 +46,7 @@ export function Dashboard() {
                         <h2 className="mt-4 max-w-xl text-3xl font-semibold leading-[1.15] tracking-[-0.025em] sm:text-[2.3rem]">
                             Assalamu'alaikum, <span className="text-gold-300">{user.username}.</span>
                         </h2>
-                        <p className="mt-3 max-w-lg text-sm leading-relaxed text-brand-200/75">
+                        <p className="mt-3 max-w-lg text-sm leading-relaxed text-brand-200/90">
                             Ada {students.length} santri di {classes.length} kelas. Jaga konten tetap hangat dan
                             informasi tetap akurat untuk keluarga santri.
                         </p>
@@ -75,9 +75,9 @@ export function Dashboard() {
                         </span>
                         <div>
                             <p className="font-display text-3xl leading-none text-ink">{stat.value}</p>
-                            <p className="mt-1.5 text-[11px] font-medium text-ink/45">{stat.label}</p>
+                            <p className="mt-1.5 text-[11px] font-medium text-ink/60">{stat.label}</p>
                         </div>
-                        <ArrowUpRight className="ml-auto h-4 w-4 text-ink/15" />
+                        <ArrowUpRight className="ml-auto h-4 w-4 text-ink/35" />
                     </div>
                 ))}
             </section>
@@ -88,7 +88,7 @@ export function Dashboard() {
                     <div className="flex items-start justify-between gap-3">
                         <div>
                             <h3 className="font-display text-xl leading-tight text-ink">Sebaran santri per kelas</h3>
-                            <p className="mt-1 text-xs text-ink/40">
+                            <p className="mt-1 text-xs text-ink/60">
                                 Total {students.length} santri terdaftar di {classes.length} kelas.
                             </p>
                         </div>
@@ -119,7 +119,7 @@ export function Dashboard() {
                 {/* Aksi cepat */}
                 <section className="admin-card flex flex-col p-6 sm:p-7">
                     <h3 className="font-display text-xl leading-tight text-ink">Aksi cepat</h3>
-                    <p className="mt-1 text-xs text-ink/40">Pintasan pekerjaan yang sering dipakai.</p>
+                    <p className="mt-1 text-xs text-ink/60">Pintasan pekerjaan yang sering dipakai.</p>
 
                     <div className="mt-5 flex flex-1 flex-col gap-2">
                         {[
@@ -131,18 +131,18 @@ export function Dashboard() {
                             <Link
                                 key={action.to}
                                 to={action.to}
-                                className="group flex items-center gap-3 rounded-2xl border border-ink/5 bg-cream/60 px-4 py-3 text-sm font-medium text-ink/70 transition hover:border-brand-200 hover:bg-brand-50/60 hover:text-ink"
+                                className="group flex items-center gap-3 rounded-2xl border border-ink/5 bg-cream/60 px-4 py-3 text-sm font-medium text-ink/80 transition hover:border-brand-200 hover:bg-brand-50/60 hover:text-ink"
                             >
                                 <span className="grid h-8 w-8 place-items-center rounded-xl bg-white text-brand-700 shadow-sm">
                                     <action.icon className="h-4 w-4" strokeWidth={1.8} />
                                 </span>
                                 {action.label}
-                                <ArrowUpRight className="ml-auto h-4 w-4 text-ink/20 transition group-hover:text-brand-600" />
+                                <ArrowUpRight className="ml-auto h-4 w-4 text-ink/40 transition group-hover:text-brand-600" />
                             </Link>
                         ))}
                     </div>
 
-                    <div className="mt-5 flex items-start gap-2.5 rounded-2xl border border-dashed border-ink/10 bg-white px-4 py-3 text-[11px] leading-relaxed text-ink/40">
+                    <div className="mt-5 flex items-start gap-2.5 rounded-2xl border border-dashed border-ink/10 bg-white px-4 py-3 text-[11px] leading-relaxed text-ink/60">
                         <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold-500" />
                         Semua perubahan langsung tampil di website tanpa proses build ulang.
                     </div>
@@ -168,19 +168,19 @@ export function Dashboard() {
                                         className="h-12 w-14 shrink-0 rounded-xl object-cover"
                                     />
                                 ) : (
-                                    <span className="grid h-12 w-14 shrink-0 place-items-center rounded-xl bg-cream text-ink/30">
+                                    <span className="grid h-12 w-14 shrink-0 place-items-center rounded-xl bg-cream text-ink/50">
                                         <Images className="h-4 w-4" />
                                     </span>
                                 )}
                                 <div className="min-w-0">
                                     <p className="truncate text-sm font-semibold text-ink">{activity.judul}</p>
-                                    <p className="mt-0.5 line-clamp-1 text-xs text-ink/40">
+                                    <p className="mt-0.5 line-clamp-1 text-xs text-ink/60">
                                         {activity.deskripsi || 'Tanpa deskripsi'}
                                     </p>
                                 </div>
                                 <Link
                                     to={`/admin/activities/${activity.id}/edit?back=informasi`}
-                                    className="icon-btn ml-auto shrink-0 text-ink/30"
+                                    className="icon-btn ml-auto shrink-0 text-ink/50"
                                     aria-label={`Edit ${activity.judul}`}
                                 >
                                     <ArrowUpRight className="h-4 w-4" />
@@ -188,7 +188,7 @@ export function Dashboard() {
                             </div>
                         ))}
                         {activities.length === 0 && (
-                            <p className="rounded-2xl bg-cream px-4 py-6 text-center text-xs text-ink/40">
+                            <p className="rounded-2xl bg-cream px-4 py-6 text-center text-xs text-ink/60">
                                 Belum ada kegiatan. Tambahkan dari menu Informasi.
                             </p>
                         )}
@@ -211,7 +211,7 @@ export function Dashboard() {
                                 </span>
                                 <div className="min-w-0">
                                     <p className="truncate text-sm font-semibold text-ink">{teacher.nama}</p>
-                                    <p className="text-[11px] text-ink/40">{teacher.jabatan || 'Pengajar'}</p>
+                                    <p className="text-[11px] text-ink/60">{teacher.jabatan || 'Pengajar'}</p>
                                 </div>
                             </div>
                         ))}

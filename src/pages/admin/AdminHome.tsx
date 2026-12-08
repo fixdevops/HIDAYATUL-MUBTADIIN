@@ -68,7 +68,7 @@ export function AdminHome() {
                             </span>
                             <div>
                                 <p className="text-sm font-semibold text-ink">{section.title}</p>
-                                <p className="mt-0.5 text-xs text-ink/40">{section.hint}</p>
+                                <p className="mt-0.5 text-xs text-ink/55">{section.hint}</p>
                             </div>
                         </div>
 
@@ -110,7 +110,7 @@ export function AdminHome() {
 
             <div className="fixed inset-x-3 bottom-3 z-30 sm:inset-x-auto sm:right-6 sm:left-auto sm:bottom-6">
                 <div className="flex items-center gap-3 rounded-2xl border border-ink/5 bg-white/95 px-4 py-3 shadow-lift backdrop-blur sm:pl-5">
-                    <span className="hidden items-center gap-1.5 text-[11px] font-medium text-ink/40 sm:flex">
+                    <span className="hidden items-center gap-1.5 text-[11px] font-medium text-ink/60 sm:flex">
                         <ImagePlus className="h-3.5 w-3.5" />
                         {dirty ? 'Ada perubahan belum disimpan' : 'Semua perubahan tersimpan'}
                     </span>

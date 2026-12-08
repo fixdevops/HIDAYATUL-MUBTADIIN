@@ -14,7 +14,7 @@ export function AdminPageHeader({ title, description, actions }: AdminPageHeader
                 <h1 className="mt-1.5 text-[1.7rem] font-semibold leading-tight tracking-[-0.025em] text-ink sm:text-[2rem]">
                     {title}
                 </h1>
-                {description && <p className="mt-1.5 text-sm text-ink/40">{description}</p>}
+                {description && <p className="mt-1.5 text-sm text-ink/60">{description}</p>}
             </div>
             {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
         </div>

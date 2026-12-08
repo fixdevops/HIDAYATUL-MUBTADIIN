@@ -44,8 +44,8 @@ export function DataTable<T extends { id: number }>({
     const renderValue = (column: DataColumn<T>, row: T) => {
         if (column.render) return column.render(row);
         const value = valueOf(row, column.key);
-        if (!value) return <span className="text-xs italic text-ink/25">belum diisi</span>;
-        return <span className="text-ink/60">{String(value)}</span>;
+        if (!value) return <span className="text-xs italic text-ink/40">belum diisi</span>;
+        return <span className="text-ink/75">{String(value)}</span>;
     };
 
     const actions = (row: T) => (
@@ -112,11 +112,11 @@ export function DataTable<T extends { id: number }>({
                         })
                     ) : (
                         <div className="flex flex-col items-center px-5 py-12 text-center">
-                            <span className="grid h-12 w-12 place-items-center rounded-2xl bg-cream text-ink/25">
+                            <span className="grid h-12 w-12 place-items-center rounded-2xl bg-cream text-ink/40">
                                 <Inbox className="h-5 w-5" />
                             </span>
-                            <p className="mt-3 text-sm font-medium text-ink/60">Belum ada data</p>
-                            <p className="mt-1 max-w-[240px] text-xs text-ink/35">{emptyText}</p>
+                            <p className="mt-3 text-sm font-medium text-ink/70">Belum ada data</p>
+                            <p className="mt-1 max-w-[240px] text-xs text-ink/55">{emptyText}</p>
                         </div>
                     )}
                 </div>
@@ -139,7 +139,7 @@ export function DataTable<T extends { id: number }>({
                             {rows.length > 0 ? (
                                 rows.map((row, index) => (
                                     <tr key={row.id} className="group transition hover:bg-cream/60">
-                                        <td className="px-5 py-3.5 font-display text-xs text-ink/30">{index + 1}</td>
+                                        <td className="px-5 py-3.5 font-display text-xs text-ink/50">{index + 1}</td>
                                         {columns.map((column) => {
                                             const value = valueOf(row, column.key);
                                             return (
@@ -156,11 +156,11 @@ export function DataTable<T extends { id: number }>({
                                                             </span>
                                                         </div>
                                                     ) : value ? (
-                                                        <span className="line-clamp-1 max-w-[240px] text-ink/60">
+                                                        <span className="line-clamp-1 max-w-[240px] text-ink/75">
                                                             {String(value)}
                                                         </span>
                                                     ) : (
-                                                        <span className="text-xs italic text-ink/25">belum diisi</span>
+                                                        <span className="text-xs italic text-ink/40">belum diisi</span>
                                                     )}
                                                 </td>
                                             );
@@ -172,11 +172,11 @@ export function DataTable<T extends { id: number }>({
                                 <tr>
                                     <td colSpan={columns.length + 2} className="px-5 py-14">
                                         <div className="flex flex-col items-center text-center">
-                                            <span className="grid h-12 w-12 place-items-center rounded-2xl bg-cream text-ink/25">
+                                            <span className="grid h-12 w-12 place-items-center rounded-2xl bg-cream text-ink/40">
                                                 <Inbox className="h-5 w-5" />
                                             </span>
-                                            <p className="mt-3 text-sm font-medium text-ink/60">Belum ada data</p>
-                                            <p className="mt-1 max-w-xs text-xs text-ink/35">{emptyText}</p>
+                                            <p className="mt-3 text-sm font-medium text-ink/70">Belum ada data</p>
+                                            <p className="mt-1 max-w-xs text-xs text-ink/55">{emptyText}</p>
                                         </div>
                                     </td>
                                 </tr>
