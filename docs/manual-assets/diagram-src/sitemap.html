@@ -1,0 +1,71 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+
+@font-face { font-family: 'Fraunces'; src: url('file:///D:/HIDAYATUL-MUBTADIIN/node_modules/%40fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2') format('woff2'); font-weight: 100 900; }
+@font-face { font-family: 'Jakarta'; src: url('file:///D:/HIDAYATUL-MUBTADIIN/node_modules/%40fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Jakarta', sans-serif; color: #121915; background: #f7f4ec; -webkit-font-smoothing: antialiased; }
+.serif { font-family: 'Fraunces', serif; }
+
+body { width: 1800px; height: 1040px; padding: 64px 74px; }
+.head { display: flex; align-items: flex-end; justify-content: space-between; border-bottom: 1px solid #ddd5c4; padding-bottom: 26px; }
+.eyebrow { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #8f7139; font-weight: 700; }
+h1 { margin-top: 12px; font-family: 'Fraunces'; font-size: 44px; letter-spacing: -.025em; font-weight: 600; }
+.sub { font-size: 14px; color: #59635b; max-width: 470px; line-height: 1.65; text-align: right; }
+.panels { position: relative; display: flex; gap: 44px; margin-top: 42px; }
+.panel { flex: 1; border: 1px solid #ddd5c4; background: #fffdf8; padding: 26px 26px 24px; position: relative; }
+.panel.dark { background: #f2f5f0; }
+.panel > svg.wires { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.panel > .phead, .panel > .root, .panel > .loginbar, .panel > .cards { position: relative; z-index: 1; }
+.phead { display: flex; align-items: center; justify-content: space-between; }
+.ptitle { font-family: 'Fraunces'; font-size: 25px; letter-spacing: -.02em; }
+.pkind { font-size: 10px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #8f7139; border: 1px solid #e2d4b5; padding: 6px 10px; background: #fbf7ec; }
+.root { margin: 30px auto 0; width: 250px; background: #1a2a20; color: #f7f4ec; text-align: center; padding: 14px 16px; font-weight: 700; font-size: 14px; letter-spacing: .02em; }
+.root small { display: block; font-weight: 500; color: rgba(247,244,236,.55); font-size: 10.5px; margin-top: 4px; letter-spacing: .06em; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; }
+.card { border: 1px solid #e0dacb; background: #fff; padding: 16px 16px 15px; min-height: 206px; }
+.card h3 { font-size: 14.5px; letter-spacing: -.01em; }
+.card .path { margin-top: 4px; font-family: monospace; font-size: 10px; color: #8f7139; }
+.card ul { margin-top: 12px; padding-left: 0; list-style: none; }
+.card li { font-size: 11px; color: #59635b; padding: 4px 0 4px 12px; position: relative; line-height: 1.45; }
+.card li:before { content: ''; position: absolute; left: 0; top: 9px; width: 4px; height: 4px; background: #ad8d4c; border-radius: 50%; }
+.grid6 { grid-template-columns: repeat(3, 1fr); }
+.grid6 .card { min-height: 150px; }
+.grid6 .card h3 { font-size: 13.5px; }
+.grid6 .card li { font-size: 10.5px; }
+.loginbar { margin: 22px auto 0; width: 560px; border: 1px dashed #c9b98f; background: #fbf7ec; padding: 11px 18px; text-align: center; font-size: 11.5px; color: #6f5730; }
+.legend { margin-top: 26px; display: flex; gap: 26px; font-size: 11.5px; color: #59635b; align-items: center; }
+.legend b { color: #1a2a20; }
+.k { display: inline-block; width: 10px; height: 10px; background: #1a2a20; margin-right: 7px; }
+.k.g { background: #b3924f; }
+svg.wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+</style></head><body>
+<div class="head"><div><div class="eyebrow">Arsitektur informasi</div><h1>Peta situs aplikasi</h1></div><div class="sub">Dua area terpisah: halaman publik yang terbuka untuk siapa saja, dan dashboard admin yang hanya dapat diakses setelah login.</div></div>
+<div class="panels">
+  <div class="panel" style="position:relative">
+    <div class="phead"><div class="ptitle">Area publik</div><div class="pkind">Tanpa login</div></div>
+    <div class="root">Website TPQ<small>Dapat diakses semua pengunjung</small></div>
+    <div class="cards">
+      <div class="card"><h3>Beranda</h3><div class="path">/</div><ul><li>Hero &amp; statistik santri</li><li>Tentang TPQ</li><li>Program &amp; kelas</li><li>Alur pendampingan</li><li>Dokumentasi terbaru</li><li>Ajakan mendaftar</li></ul></div>
+      <div class="card"><h3>Informasi</h3><div class="path">/informasi</div><ul><li>Galeri dokumentasi</li><li>Lightbox foto</li><li>Pendaftaran santri</li><li>Kontak WhatsApp</li><li>Alamat lokasi</li></ul></div>
+      <div class="card"><h3>Profil</h3><div class="path">/profil</div><ul><li>Tim pengajar</li><li>Kelas &amp; jumlah santri</li><li>Ajakan bergabung</li></ul></div>
+    </div>
+    <svg class="wires"></svg>
+  </div>
+  <div class="panel dark" style="position:relative">
+    <div class="phead"><div class="ptitle">Dashboard admin</div><div class="pkind">Perlu login</div></div>
+    <div class="loginbar">Halaman masuk: <b>/login</b> &nbsp;·&nbsp; akun administrator</div>
+    <div class="root" style="margin-top:16px">Dashboard Admin<small>Setelah autentikasi berhasil</small></div>
+    <div class="cards grid6">
+      <div class="card"><h3>Ringkasan</h3><div class="path">/admin/ringkasan</div><ul><li>Statistik data</li><li>Sebaran santri</li><li>Aksi cepat</li></ul></div>
+      <div class="card"><h3>Beranda</h3><div class="path">/admin/beranda</div><ul><li>Foto bagian 1 &amp; 2</li><li>Deskripsi halaman</li></ul></div>
+      <div class="card"><h3>Informasi</h3><div class="path">/admin/informasi</div><ul><li>Kegiatan</li><li>Kontak &amp; pendaftaran</li></ul></div>
+      <div class="card"><h3>Profil</h3><div class="path">/admin/profil</div><ul><li>Pengajar</li><li>Kelas</li></ul></div>
+      <div class="card"><h3>Data</h3><div class="path">/admin/data</div><ul><li>Pengajar</li><li>Santri</li><li>Pencarian</li></ul></div>
+      <div class="card"><h3>Akun</h3><div class="path">/admin/akun</div><ul><li>Username</li><li>Password</li></ul></div>
+    </div>
+    <svg class="wires"></svg>
+  </div>
+</div>
+<div class="legend"><span><i class="k"></i><b>Publik</b> — tanpa autentikasi</span><span><i class="k g"></i><b>Admin</b> — wajib login</span><span>Perubahan dari dashboard langsung tercermin pada halaman publik terkait.</span></div>
+<script src="sitemap.js"></script>
+</body></html>

@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Arsitektur Aplikasi</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #1f2420;
+    --dark: #1e3a2b;
+    --green: #2f6b4f;
+    --soft: #e8f0e9;
+    --line: #c9d3cb;
+    --cream: #fbfaf6;
+    --gold: #b48a3c;
+    --muted: #6b756e;
+  }
+  html, body { width: 1600px; height: 900px; overflow: hidden; }
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: Calibri, "Segoe UI", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    width: 1600px; height: 900px;
+    padding: 52px 70px 46px;
+    display: flex; flex-direction: column; gap: 24px;
+  }
+  .head {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    border-bottom: 2px solid var(--green); padding-bottom: 15px;
+  }
+  .head h1 { font-size: 38px; font-weight: 700; color: var(--dark); letter-spacing: -.4px; }
+  .head .sub { font-size: 18px; color: var(--muted); margin-top: 5px; }
+  .head .tag {
+    font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--green); border: 1.5px solid var(--line); background: #fff;
+    padding: 9px 14px;
+  }
+  .stage {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 286px 46px 612px 46px 424px;
+    align-items: center;
+  }
+  .col { display: flex; flex-direction: column; gap: 20px; }
+  .col-label {
+    font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--green); margin-bottom: 2px;
+  }
+  .card {
+    background: #fff; border: 1.5px solid var(--line); border-radius: 2px;
+    padding: 20px 22px; position: relative;
+  }
+  .card h3 { font-size: 23px; font-weight: 700; color: var(--dark); line-height: 1.15; }
+  .card p { font-size: 17px; line-height: 1.4; color: var(--muted); margin-top: 7px; }
+  .card.accent { border-left: 5px solid var(--green); }
+  .card.person { padding: 22px; }
+  .card.person .kicker {
+    font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--green); margin-bottom: 8px;
+  }
+  .card.person h3 { font-size: 25px; }
+  .arrow {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 4px; color: var(--green);
+  }
+  .arrow .line { font-size: 36px; line-height: 1; }
+  .arrow .label {
+    font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--muted); text-align: center;
+  }
+  .frontend {
+    background: #fff; border: 1.5px solid var(--green); border-radius: 2px;
+    padding: 22px; height: 540px;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .frontend-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
+  .frontend-top h2 { font-size: 27px; color: var(--dark); line-height: 1.1; }
+  .frontend-top .badge {
+    background: var(--soft); color: var(--green); font-size: 12px; font-weight: 700;
+    letter-spacing: .08em; padding: 7px 10px; white-space: nowrap;
+  }
+  .stack { font-size: 14px; color: var(--muted); letter-spacing: .02em; }
+  .modules { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 4px; }
+  .module {
+    border: 1.2px solid var(--line); background: var(--cream);
+    padding: 14px 15px; min-height: 100px;
+  }
+  .module b { display: block; font-size: 17px; color: var(--dark); margin-bottom: 5px; }
+  .module span { font-size: 14px; line-height: 1.35; color: var(--muted); }
+  .module.data { border-color: var(--gold); background: #fbf4e6; }
+  .mini-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 2px; }
+  .mini { border-top: 1px solid var(--line); padding-top: 10px; }
+  .mini b { display: block; font-size: 14px; color: var(--dark); margin-bottom: 3px; }
+  .mini span { font-size: 12.5px; line-height: 1.35; color: var(--muted); }
+  .frontend-note {
+    margin-top: auto; display: flex; align-items: center; gap: 10px;
+    border-top: 1px solid var(--line); padding-top: 12px;
+    font-size: 13.5px; color: var(--muted);
+  }
+  .dot { width: 8px; height: 8px; background: var(--green); display: inline-block; }
+  .tag-plan {
+    display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--gold); border: 1px solid var(--gold);
+    padding: 3px 6px; margin-bottom: 7px;
+  }
+  .card.plan { border: 1.5px dashed var(--gold); background: #fbf4e6; }
+  .card.plan h3 { font-size: 21px; }
+  .card.plan p { font-size: 15px; }
+  .footer {
+    border-top: 1.5px solid var(--line); padding-top: 15px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 14px; color: var(--muted);
+  }
+  .footer b { color: var(--dark); }
+  .footer .legend { display: flex; gap: 18px; align-items: center; }
+  .footer .key { display: flex; align-items: center; gap: 7px; }
+  .swatch { width: 16px; height: 10px; background: var(--green); display: inline-block; }
+  .swatch.dashed { background: #fbf4e6; border: 1px dashed var(--gold); }
+</style>
+</head>
+<body>
+  <div class="page">
+    <header class="head">
+      <div>
+        <h1>Arsitektur Aplikasi</h1>
+        <p class="sub">Website &amp; Sistem Informasi TPQ Hidayatul Mubtadi'in — Tlogohaji, Sumberrejo</p>
+      </div>
+      <div class="tag">React + TypeScript · Prototipe</div>
+    </header>
+
+    <main class="stage">
+      <section class="col">
+        <div class="col-label">Pengguna</div>
+        <div class="card person accent">
+          <div class="kicker">Publik</div>
+          <h3>Pengunjung</h3>
+          <p>Wali santri, calon santri, dan masyarakat yang mencari informasi TPQ.</p>
+        </div>
+        <div class="card person accent">
+          <div class="kicker">Internal</div>
+          <h3>Admin TPQ</h3>
+          <p>Pengurus atau ustadzah yang memperbarui konten dan data lewat dashboard.</p>
+        </div>
+      </section>
+
+      <div class="arrow">
+        <div class="line">→</div>
+        <div class="label">HTTPS</div>
+      </div>
+
+      <section class="frontend">
+        <div class="frontend-top">
+          <div>
+            <h2>Frontend React SPA</h2>
+            <div class="stack">React 19 · TypeScript · Vite 8 · Tailwind CSS v4</div>
+          </div>
+          <div class="badge">Responsif</div>
+        </div>
+        <div class="modules">
+          <div class="module">
+            <b>Halaman Publik</b>
+            <span>Beranda, Informasi &amp; Dokumentasi, Profil &amp; Pengajar.</span>
+          </div>
+          <div class="module">
+            <b>Dashboard Admin</b>
+            <span>Kelola beranda, informasi, pengajar, santri, kelas, dan situs.</span>
+          </div>
+          <div class="module">
+            <b>Navigasi &amp; State</b>
+            <span>React Router 7, Context API, form dan validasi input.</span>
+          </div>
+          <div class="module data">
+            <b>Data Prototipe</b>
+            <span>localStorage browser dengan data contoh 110 santri, 6 kelas, 5 pengajar.</span>
+          </div>
+        </div>
+        <div class="mini-row">
+          <div class="mini">
+            <b>Keamanan</b>
+            <span>Login admin, route guard, dan validasi input pada setiap formulir.</span>
+          </div>
+          <div class="mini">
+            <b>Alur data</b>
+            <span>UI → Context → localStorage (prototipe) → REST API + MySQL (produksi).</span>
+          </div>
+        </div>
+        <div class="frontend-note">
+          <span class="dot"></span>
+          Mobile-first · akses publik tanpa login · dashboard dilindungi autentikasi
+        </div>
+      </section>
+
+      <div class="arrow">
+        <div class="line">→</div>
+        <div class="label">Build statis</div>
+      </div>
+
+      <section class="col">
+        <div class="col-label">Infrastruktur &amp; layanan</div>
+        <div class="card accent">
+          <h3>Hosting Statis / CDN</h3>
+          <p>Hasil build Vite, aset gambar, dan font disajikan cepat melalui HTTPS.</p>
+        </div>
+        <div class="card accent">
+          <h3>Integrasi Eksternal</h3>
+          <p>WhatsApp, Google Maps, Instagram, dan Facebook untuk kontak serta lokasi.</p>
+        </div>
+        <div class="card plan">
+          <span class="tag-plan">Rencana produksi</span>
+          <h3>REST API + MySQL</h3>
+          <p>Menggantikan localStorage sebagai sumber data; autentikasi dan validasi di server.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div><b>Alur:</b> pengguna → antarmuka React → hosting &amp; layanan → data</div>
+      <div class="legend">
+        <span class="key"><span class="swatch"></span> Komponen aktif</span>
+        <span class="key"><span class="swatch dashed"></span> Tahap berikutnya</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

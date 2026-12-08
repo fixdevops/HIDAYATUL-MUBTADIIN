@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+
+@font-face { font-family: 'Fraunces'; src: url('file:///D:/HIDAYATUL-MUBTADIIN/node_modules/%40fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2') format('woff2'); font-weight: 100 900; }
+@font-face { font-family: 'Jakarta'; src: url('file:///D:/HIDAYATUL-MUBTADIIN/node_modules/%40fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Jakarta', sans-serif; color: #121915; background: #f7f4ec; -webkit-font-smoothing: antialiased; }
+.serif { font-family: 'Fraunces', serif; }
+
+body { width: 1800px; height: 980px; padding: 58px 74px; }
+.eyebrow { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #8f7139; font-weight: 700; }
+h1 { margin-top: 10px; font-family: 'Fraunces'; font-size: 42px; letter-spacing: -.025em; font-weight: 600; }
+.sub { margin-top: 8px; font-size: 13.5px; color: #59635b; max-width: 1000px; line-height: 1.6; }
+.canvas { position: relative; margin-top: 34px; height: 700px; }
+.canvas > svg.wires { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.canvas > .card, .canvas > .store, .canvas > .rel, .canvas > .legend { z-index: 1; }
+.store { position: absolute; left: 600px; top: 250px; width: 600px; height: 210px; border: 2px solid #1a2a20; background: #fffdf8; padding: 22px 26px; }
+.store .tag { font-size: 9.5px; letter-spacing: .2em; text-transform: uppercase; color: #8f7139; font-weight: 700; }
+.store h2 { margin-top: 6px; font-family: 'Fraunces'; font-size: 28px; letter-spacing: -.02em; }
+.store p { margin-top: 10px; font-size: 12px; line-height: 1.7; color: #59635b; }
+.store code { font-family: monospace; background: #eef2ee; padding: 2px 6px; color: #2c4233; font-size: 11px; }
+.card { position: absolute; width: 278px; border: 1px solid #ddd5c4; background: #fff; padding: 16px 18px; }
+.card h3 { font-size: 14px; }
+.card .f { margin-top: 9px; font-size: 10.5px; line-height: 1.65; color: #59635b; }
+.card .f b { color: #2c4233; font-weight: 600; }
+.card .key { display: inline-block; margin-top: 10px; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: #8f7139; border: 1px solid #e2d4b5; padding: 2px 6px; }
+.pub { border-left: 4px solid #b3924f; }
+.rel { position: absolute; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: #8f7139; background: #f7f4ec; padding: 2px 6px; }
+svg.wires { position: absolute; inset: 0; width: 100%; height: 100%; }
+.legend { position: absolute; left: 0; bottom: 0; display: flex; gap: 22px; font-size: 11.5px; color: #59635b; }
+.legend i { display: inline-block; width: 10px; height: 10px; background: #1a2a20; margin-right: 7px; }
+.legend i.g { background: #b3924f; }
+</style></head><body>
+<div class="eyebrow">Model data aplikasi</div><h1>Struktur penyimpanan lokal</h1>
+<div class="sub">Seluruh data aplikasi disimpan sebagai satu objek JSON di <b>localStorage</b> peramban dengan kunci <b>tpq-data-v3</b>. Tujuh kelompok data berikut saling melengkapi.</div>
+<div class="canvas">
+  <svg class="wires"></svg>
+  <div class="store"><div class="tag">Satu objek · satu perangkat</div><h2>StoreData</h2><p>Disimpan otomatis setiap ada perubahan. Kunci: <code>tpq-data-v3</code><br>Data autentikasi sesi memakai kunci <code>tpq-admin-auth</code>.</p></div>
+  <div class="card pub" style="left:0;top:55px"><h3>HomeContent</h3><div class="f"><b>foto_1, foto_2</b> · foto beranda<br><b>deskripsi_1, deskripsi_2</b> · teks</div><span class="key">1 objek</span></div>
+  <div class="card pub" style="left:0;top:435px"><h3>Settings</h3><div class="f"><b>whatsapp</b> · nomor kontak<br><b>link_daftar</b> · formulir pendaftaran<br><b>alamat, instagram, facebook, maps_url</b></div><span class="key">1 objek</span></div>
+  <div class="card" style="left:1374px;top:55px"><h3>Teachers</h3><div class="f"><b>id, nama, jabatan</b><br><b>ttl, alamat</b><br>Dikelola dari menu Profil / Data.</div><span class="key">daftar</span></div>
+  <div class="card" style="left:1374px;top:435px"><h3>Activities</h3><div class="f"><b>id, judul, deskripsi</b><br><b>foto</b> · data URL gambar<br>Dikelola dari menu Informasi.</div><span class="key">daftar</span></div>
+  <div class="card" style="left:761px;top:0"><h3>AdminUser</h3><div class="f"><b>username, password</b><br>Dipakai untuk login admin.</div><span class="key">1 objek</span></div>
+  <div class="card" style="left:761px;top:530px;width:600px;border-left:4px solid #2c4233"><h3>Classes &nbsp;1 — N&nbsp; Students</h3><div class="f"><b>Classes:</b> id, nama, keterangan &nbsp;·&nbsp; <b>Students:</b> id, nama, ttl, alamat, <b>class_id</b>.<br>Setiap santri menempati tepat satu kelas; menghapus kelas membuat <b>class_id</b> santri menjadi kosong.</div><span class="key">relasi</span></div>
+  <div class="rel" style="left:612px;top:588px">relasi kelas–santri</div>
+  <div class="legend"><span><i></i>Data inti</span><span><i class="g"></i>Konten publik</span><span>Catatan: data tersimpan per perangkat/browser, bukan di server pusat.</span></div>
+</div>
+<script src="datamodel.js"></script>
+</body></html>

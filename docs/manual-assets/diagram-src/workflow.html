@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+
+@font-face { font-family: 'Fraunces'; src: url('file:///D:/HIDAYATUL-MUBTADIIN/node_modules/%40fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2') format('woff2'); font-weight: 100 900; }
+@font-face { font-family: 'Jakarta'; src: url('file:///D:/HIDAYATUL-MUBTADIIN/node_modules/%40fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Jakarta', sans-serif; color: #121915; background: #f7f4ec; -webkit-font-smoothing: antialiased; }
+.serif { font-family: 'Fraunces', serif; }
+
+body { width: 1800px; height: 620px; padding: 56px 74px; }
+.eyebrow { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #8f7139; font-weight: 700; }
+h1 { margin-top: 10px; font-family: 'Fraunces'; font-size: 40px; letter-spacing: -.025em; font-weight: 600; }
+.sub { margin-top: 8px; font-size: 13.5px; color: #59635b; }
+.flow { display: flex; align-items: stretch; gap: 0; margin-top: 40px; }
+.step { width: 256px; border: 1px solid #ddd5c4; background: #fffdf8; padding: 22px 20px; position: relative; }
+.step:nth-child(even) { background: #f2f5f0; }
+.num { width: 34px; height: 34px; background: #1a2a20; color: #e9dbb4; display: grid; place-items: center; font-family: 'Fraunces'; font-size: 16px; }
+.step h3 { margin-top: 18px; font-size: 16px; letter-spacing: -.01em; }
+.step p { margin-top: 8px; font-size: 11.5px; line-height: 1.6; color: #59635b; }
+.arrow { width: 38px; display: grid; place-items: center; color: #b3924f; font-size: 24px; }
+.branch { margin-top: 34px; display: flex; align-items: center; gap: 14px; border-top: 1px dashed #d8ceb8; padding-top: 24px; }
+.branch .lab { font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: #8f7139; font-weight: 700; }
+.chip { border: 1px solid #e0dacb; background: #fff; padding: 10px 14px; font-size: 12px; color: #2c4233; }
+.chip.warn { border-color: #e7c9c2; background: #fbf1ee; color: #8a3a2a; }
+.note { margin-left: auto; font-size: 11.5px; color: #59635b; }
+</style></head><body>
+<div class="eyebrow">Alur kerja pengelola</div><h1>Dari login sampai tampil di website</h1>
+<div class="sub">Enam langkah inti yang dipakai pengurus saat memperbarui konten atau data TPQ.</div>
+<div class="flow">
+  <div class="step"><div class="num">1</div><h3>Masuk</h3><p>Buka <b>/login</b>, isi username dan password administrator.</p></div>
+  <div class="arrow">→</div>
+  <div class="step"><div class="num">2</div><h3>Pilih menu</h3><p>Gunakan navigasi kiri: Beranda, Informasi, Profil, Data, atau Akun.</p></div>
+  <div class="arrow">→</div>
+  <div class="step"><div class="num">3</div><h3>Tambah / ubah</h3><p>Isi formulir, unggah foto, atau pilih baris data yang ingin diperbarui.</p></div>
+  <div class="arrow">→</div>
+  <div class="step"><div class="num">4</div><h3>Simpan</h3><p>Tekan tombol simpan pada formulir. Data langsung disimpan di peramban.</p></div>
+  <div class="arrow">→</div>
+  <div class="step"><div class="num">5</div><h3>Notifikasi</h3><p>Toast sukses muncul di kanan bawah sebagai konfirmasi.</p></div>
+  <div class="arrow">→</div>
+  <div class="step"><div class="num">6</div><h3>Tampil</h3><p>Perubahan langsung terlihat di halaman publik tanpa build ulang.</p></div>
+</div>
+<div class="branch"><span class="lab">Jalur hapus</span><span class="chip">Klik ikon tempat sampah</span><span style="color:#8f7139">→</span><span class="chip warn">Dialog konfirmasi</span><span style="color:#8f7139">→</span><span class="chip">Data dihapus permanen</span><span class="note">Dialog konfirmasi mencegah penghapusan tidak sengaja.</span></div>
+</body></html>

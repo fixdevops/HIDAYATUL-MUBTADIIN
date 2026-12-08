@@ -1,0 +1,23 @@
+{
+  "17-admin-ringkasan": [
+    "Navigasi admin",
+    "Kartu sapaan",
+    "Kartu statistik",
+    "Sebaran santri"
+  ],
+  "20-admin-beranda-annot": [
+    "Area unggah foto",
+    "Kolom deskripsi",
+    "Tombol simpan"
+  ],
+  "23-admin-kegiatan-form": [
+    "Judul kegiatan",
+    "Deskripsi",
+    "Unggah foto",
+    "Tombol simpan"
+  ],
+  "29-admin-data-cari": [
+    "Kolom pencarian",
+    "Jumlah hasil"
+  ]
+}
